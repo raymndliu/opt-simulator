@@ -1,66 +1,54 @@
-{
-  "_comment": "SINGLE SOURCE OF TRUTH for every OPT rule, fee, and deadline. No rule, fee, or duration may be hard-coded anywhere else in the application. Every entry must carry a source_url and a verified_date before the demo.",
-  "_schema_version": "0.1",
-  "_last_reviewed": "NOT YET REVIEWED",
-  "_reviewer": "NOT YET ASSIGNED",
-
-  "_verification_status_key": {
-    "VERIFIED": "A human opened the source_url and confirmed this value",
-    "NEEDS_VERIFICATION": "Value looks right but no human has confirmed it against the primary source",
-    "UNKNOWN": "Value is a placeholder, do not rely on it"
+"initial_opt": {
+  "duration_months": {
+    "value": 12,
+    "verification_status": "VERIFIED",
+    "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+    "verified_date": "12-03-2026",
+    "note": "Up to 12 months of OPT per education level. Pre-completion OPT at the same level is deducted from the post-completion time that remains. A higher education level gets a new 12 months."
   },
-
-  "initial_opt": {
-    "duration_months": {
-      "value": 12,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
-      "verified_date": null,
-      "note": "Total post-completion OPT available per education level"
-    },
-    "unemployment_days_limit": {
-      "value": 90,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": "https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states/f-1-opt-unemployment",
-      "verified_date": null,
-      "note": "Aggregate unemployment days allowed during post-completion OPT"
-    },
-    "filing_window_days_before_program_end": {
-      "value": 90,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": null,
-      "verified_date": null,
-      "note": "Earliest the I-765 may be filed, relative to the program end date"
-    },
-    "filing_window_days_after_program_end": {
-      "value": 60,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": null,
-      "verified_date": null,
-      "note": "Latest the I-765 may be filed, relative to the program end date"
-    },
-    "days_after_dso_recommendation_to_file": {
-      "value": 30,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": null,
-      "verified_date": null,
-      "note": "I-765 must be filed within this many days of the DSO's OPT recommendation in SEVIS"
-    },
-    "grace_period_days_after_opt_ends": {
-      "value": 60,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": null,
-      "verified_date": null,
-      "note": "Days to depart, change status, or transfer after OPT ends"
-    },
-    "unemployment_count_as_of_date_required": {
-      "value": true,
-      "verification_status": "NEEDS_VERIFICATION",
-      "source_url": null,
-      "verified_date": null,
-      "note": "Profiles must state the date their unemployment_days_used count was taken (unemployment_days_as_of), so the engine can project it forward"
-    }
+  "unemployment_days_limit": {
+    "value": 90,
+    "verification_status": "VERIFIED",
+    "source_url": "https://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/unemployment-counter",
+    "verified_date": "12-03-2026",
+    "note": "Aggregate unemployment days allowed during post-completion OPT. The previous Study in the States URL returns 404. This page states the 90-day limit and cites 8 CFR 214.2(f)(10)(ii)(E)."
   },
+  "filing_window_days_before_program_end": {
+    "value": 90,
+    "verification_status": "VERIFIED",
+    "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+    "verified_date": "12-03-2026",
+    "note": "Earliest the I-765 may be filed, relative to the program end date. USCIS: up to 90 days before the student completes the degree."
+  },
+  "filing_window_days_after_program_end": {
+    "value": 60,
+    "verification_status": "VERIFIED",
+    "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+    "verified_date": "12-03-2026",
+    "note": "Latest the I-765 may be filed, relative to the program end date. USCIS still states 60 days after the program end date. A July 17, 2026 rule (91 Fed. Reg. 44976) would have changed this to 30 days; it was vacated on Nov 16, 2026 (Presidents' Alliance v. DHS, No. 26-cv-13799, D. Mass.) and never took effect. eCFR still shows that vacated 30-day text."
+  },
+  "days_after_dso_recommendation_to_file": {
+    "value": 30,
+    "verification_status": "VERIFIED",
+    "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
+    "verified_date": "12-03-2026",
+    "note": "For initial post-completion OPT, the I-765 must be filed within 30 days after the DSO enters the OPT recommendation in SEVIS. A STEM extension uses a different clock: 60 days after the DSO recommendation."
+  },
+  "grace_period_days_after_opt_ends": {
+    "value": 60,
+    "verification_status": "VERIFIED",
+    "source_url": "https://www.uscis.gov/policy-manual/volume-2-part-f-chapter-5",
+    "verified_date": "12-03-2026",
+    "note": "Days to depart, change status, transfer, or change education level after OPT ends. The Policy Manual states 60 days beyond the EAD expiration date. The July 17, 2026 fixed-admission rule would have made this 30 days; that rule was vacated on Nov 16, 2026 and never took effect. Do not take this number from the current eCFR text."
+  },
+  "unemployment_count_as_of_date_required": {
+    "value": true,
+    "verification_status": "NEEDS_VERIFICATION",
+    "source_url": null,
+    "verified_date": null,
+    "note": "Internal app rule, not a USCIS rule, so there is no government source. Profiles must state the date their unemployment_days_used count was taken (unemployment_days_as_of), so the engine can project it forward."
+  }
+},
 
   "stem_extension": {
     "duration_months": {
