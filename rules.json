@@ -15,14 +15,14 @@
       "value": 12,
       "verification_status": "NEEDS_VERIFICATION",
       "source_url": "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students",
-      "verified_date": null,
+      "verified_date": '12-03-2026',
       "note": "Total post-completion OPT available per education level"
     },
     "unemployment_days_limit": {
       "value": 90,
       "verification_status": "NEEDS_VERIFICATION",
-      "source_url": "https://studyinthestates.dhs.gov/students/training-opportunities-in-the-united-states/f-1-opt-unemployment",
-      "verified_date": null,
+      "source_url": "http://studyinthestates.dhs.gov/sevis-help-hub/student-records/fm-student-employment/unemployment-counter",
+      "verified_date": '12-03-2026',
       "note": "Aggregate unemployment days allowed during post-completion OPT"
     },
     "filing_window_days_before_program_end": {
